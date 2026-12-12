@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareFrame — Practical 13 Scrum Board</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 28px;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #334155;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    h1 { font-size: 24px; margin-top: 4px; }
+    .meta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .column {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .count {
+      background: #334155;
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card.in-progress { border-left-color: #f59e0b; }
+    .card.done { border-left-color: #22c55e; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .tag {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .tag-high { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .tag-med { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .tag-done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .card-title { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 8px; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">CareFrame — Digital Health Record Management System</p>
+      <h1>Practical 13: Agile Scrum Board (Sprint 1 &amp; Sprint 2)</h1>
+    </div>
+    <div class="meta">
+      <span class="pill">Sprint 1 Goal: Auth &amp; Security Hardening</span>
+      <span class="pill">Duration: 1 Week</span>
+      <span class="pill">Team: Abhishek Kumar Singh, Abhist Singh, Ajeet Shukla, Akshat Agarwal</span>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="column">
+      <div class="column-header">
+        <span>To Do</span>
+        <span class="count">3</span>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>T05 • Sprint 1</span><span class="tag tag-med">Medium</span></div>
+        <div class="card-title">Finalize Practical 11–13 documentation &amp; attach Scrum Board screenshots</div>
+        <div class="card-footer"><span>Assignee: Akshat Agarwal</span><span>2 pts</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>PB04 • Sprint 2</span><span class="tag tag-med">Medium</span></div>
+        <div class="card-title">PDF/OCR extraction &amp; normalization into structured lab observations</div>
+        <div class="card-footer"><span>Assignee: Ajeet Shukla</span><span>8 pts</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span>PB06 • Sprint 2</span><span class="tag tag-med">Medium</span></div>
+        <div class="card-title">Evidence-cited AI clinical summary generation &amp; clinician review UI</div>
+        <div class="card-footer"><span>Assignee: Ajeet Shukla</span><span>8 pts</span></div>
+      </div>
+    </section>
+
+    <section class="column">
+      <div class="column-header">
+        <span>In Progress</span>
+        <span class="count">2</span>
+      </div>
+      <div class="card in-progress">
+        <div class="card-top"><span>T04 • Sprint 1</span><span class="tag tag-high">High</span></div>
+        <div class="card-title">Execute functional, EP/BVA &amp; load/stress tests via load-stress-test.ts</div>
+        <div class="card-footer"><span>Assignee: Abhist Singh</span><span>5 pts</span></div>
+      </div>
+      <div class="card in-progress">
+        <div class="card-top"><span>PB05 • Sprint 2</span><span class="tag tag-high">High</span></div>
+        <div class="card-title">Verify chronological patient timeline, trends &amp; conflict evidence cards</div>
+        <div class="card-footer"><span>Assignee: Akshat Agarwal</span><span>5 pts</span></div>
+      </div>
+    </section>
+
+    <section class="column">
+      <div class="column-header">
+        <span>Done</span>
+        <span class="count">3</span>
+      </div>
+      <div class="card done">
+        <div class="card-top"><span>T01 • Sprint 1</span><span class="tag tag-done">Done</span></div>
+        <div class="card-title">Review auth.validators.ts, auth.service.ts &amp; auth.middleware.ts</div>
+        <div class="card-footer"><span>Assignee: Abhishek Kumar Singh</span><span>3 pts</span></div>
+      </div>
+      <div class="card done">
+        <div class="card-top"><span>T02 • Sprint 1</span><span class="tag tag-done">Done</span></div>
+        <div class="card-title">Run unit, integration &amp; white-box tests (practical11.test.ts — 16/16 Pass)</div>
+        <div class="card-footer"><span>Assignee: Ajeet Shukla</span><span>5 pts</span></div>
+      </div>
+      <div class="card done">
+        <div class="card-top"><span>T03 • Sprint 1</span><span class="tag tag-done">Done</span></div>
+        <div class="card-title">Add max(128) login password validation &amp; pass regression tests (RT01–RT04)</div>
+        <div class="card-footer"><span>Assignee: Akshat Agarwal</span><span>3 pts</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
